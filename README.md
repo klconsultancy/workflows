@@ -189,8 +189,12 @@ need none.
 
 [`renovate.yml`](.github/workflows/renovate.yml) runs Renovate as the GitHub App
 `klconsultancy-renovate-bot`, at the version pinned here. Inputs: `app-client-id`
-(`vars.RENOVATE_APP_CLIENT_ID`), `runs-on`, `renovate-image` and `renovate-version`; the
+(`vars.RENOVATE_APP_CLIENT_ID`), `runs-on`, `ghcr-login`, `renovate-image` and `renovate-version`; the
 secret `RENOVATE_APP_PRIVATE_KEY`. The schedule is the caller's.
+
+The job gets the calling job's permissions (`contents: read`). For private ghcr.io images,
+set `ghcr-login: true`, add `packages: read`, and give the repository Actions access to each
+package.
 
 ### Renovate in a calling repository
 
