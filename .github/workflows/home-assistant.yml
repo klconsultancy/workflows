@@ -51,6 +51,7 @@ jobs:
           persist-credentials: false
       # Pinned to a branch's commit: home-assistant/actions' only release (1.0.0) is from 2020.
       - uses: home-assistant/actions/hassfest@86d4564712fa02543c808e3a693dd04f9d3f8361 # master
+        # zizmor: ignore[ref-version-mismatch] the pin trails master until Renovate moves it
 
   hacs:
     name: HACS

@@ -8,6 +8,8 @@ name: Renovate
 # Needs, in the calling repository (or once for the organization):
 # - the variable RENOVATE_APP_CLIENT_ID and the secret RENOVATE_APP_PRIVATE_KEY, of a
 #   GitHub App installed on the repository
+# - only for private ghcr.io images: the input ghcr-login, packages: read on the calling job,
+#   and each package granting the calling repository access (Actions access)
 #
 # Caller (.github/workflows/renovate.yml in a repository):
 #
@@ -37,6 +39,10 @@ on:
         description: The runner label (e.g. a self-hosted runner's).
         type: string
         default: ubuntu-latest
+      ghcr-login:
+        description: Look up private ghcr.io images with the job's GITHUB_TOKEN; the calling job grants packages read.
+        type: boolean
+        default: false
       renovate-image:
         description: The Renovate container image.
         type: string
@@ -49,8 +55,6 @@ on:
       RENOVATE_APP_PRIVATE_KEY:
         required: true
 
-permissions: {}
-
 jobs:
   renovate:
     name: Renovate
@@ -58,8 +62,7 @@ jobs:
     concurrency:
       # One Renovate run per repository at a time.
       group: renovate-${{ github.repository }}
-    permissions:
-      contents: read
+    # No permissions block here or above: requesting packages would fail every caller that doesn't grant it.
     steps:
       - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         id: app-token
@@ -75,3 +78,5 @@ jobs:
           renovate-version: ${{ inputs.renovate-version }}
         env:
           RENOVATE_REPOSITORIES: ${{ github.repository }}
+          # Renovate ignores an empty value.
+          RENOVATE_HOST_RULES: ${{ inputs.ghcr-login && format('[{{"matchHost":"ghcr.io","hostType":"docker","username":"x-access-token","password":"{0}"}}]', github.token) || '' }}
