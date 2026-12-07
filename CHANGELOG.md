@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/klconsultancy/workflows/compare/v1.0.1...v1.1.0) (2026-12-07)
+
+
+### Features
+
+* **renovate:** look up private ghcr.io images with the job's token ([#26](https://github.com/klconsultancy/workflows/issues/26)) ([bfd1867](https://github.com/klconsultancy/workflows/commit/bfd186728f4391427737b0455d69484fb09b9ad2))
+
 ## [1.0.1](https://github.com/klconsultancy/workflows/compare/v1.0.0...v1.0.1) (2026-11-17)
 
 
